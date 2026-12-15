@@ -1,0 +1,4 @@
+Start Bootstrap Resume 7.0.6
+https://startbootstrap.com/theme/resume
+https://github.com/StartBootstrap/startbootstrap-resume/tree/v7.0.6
+The professional pages adapt the navbar, resume sections, and dated experience entries in dist/index.html. styles.css is the original compiled theme (includes Bootstrap). portfolio.css contains the golf portfolio overrides. The collapse control uses Bootstrap 5.2.3.
