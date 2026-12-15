@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420">
+<defs><pattern id="grass" width="46" height="46" patternTransform="rotate(25)" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#326453"/><rect width="23" height="46" fill="#386c58"/></pattern></defs>
+<rect width="500" height="420" fill="url(#grass)"/>
+<ellipse cx="224" cy="209" rx="154" ry="145" fill="#badd89" stroke="#82ac68" stroke-width="16"/>
+<path d="M405 0Q350 80 395 170T365 315Q337 380 389 420H500V0" fill="#559bb7" stroke="#a8d2cc" stroke-width="5"/>
+<ellipse cx="126" cy="308" rx="65" ry="34" fill="#ffe3ac" transform="rotate(25 126 308)"/>
+<ellipse cx="272" cy="231" rx="75" ry="62" fill="#fff" fill-opacity=".38" stroke="#184637" stroke-dasharray="6 5" stroke-width="2"/>
+<path d="M207 186h24m-12 -12v24 M313 195v-65" stroke="#123b32" stroke-width="4"/><path d="M315 130l40 13-40 14" fill="#d9492c"/>
+<g fill="white" stroke="#184637" stroke-width="2"><circle cx="270" cy="220" r="6"/><circle cx="304" cy="253" r="6"/><circle cx="239" cy="232" r="6"/><circle cx="257" cy="271" r="6"/><circle cx="297" cy="202" r="6"/></g>
+<text x="177" y="162" font-family="monospace" font-size="19" fill="#123b32">TARGET</text></svg>

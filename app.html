@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play the Hole | Approach Lab</title>
+<style>*{box-sizing:border-box}body{background:#f6f5ed;color:#173e34;font:16px/1.45 Arial;max-width:1160px;padding:0 4%;margin:auto}nav,header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #bdc8bb}a{color:inherit}small,nav b{font:bold 12px monospace;letter-spacing:1.5px}h1,h2{font:54px Georgia;letter-spacing:-.04em;margin:16px 0}h2{font-size:32px}main{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}figure,aside{margin:0;border-radius:16px;overflow:hidden;background:#143e32;color:white;align-self:start}figcaption,aside{padding:22px}aside{color:inherit;background:white;border:1px solid #d7dfd4}canvas{display:block;width:100%;cursor:crosshair}select,button{font:inherit;border:1px solid #9cb2a0;border-radius:9px;padding:10px;color:#143e32;background:white;cursor:pointer}button:hover{background:#ebf3d4}#hit{background:#d9f28a;font-weight:bold;flex:1}label{display:block;margin:14px 0}input{width:100%;accent-color:#19624e}output{float:right;font-weight:bold}#forecast,#result{padding:12px;background:#edf3e7;border-radius:9px}#result:empty{display:none}p{margin:12px 0}details{padding:18px 0}summary{cursor:pointer}footer{margin:24px 0}#log{padding-left:22px}li{margin-bottom:9px}@media(max-width:760px){main{display:block}aside{margin-top:14px}h1{font-size:42px}}aside{padding:18px 22px}aside p{font-size:15px;margin:7px 0}label{margin:9px 0}select{appearance:none;padding:8px 34px 8px 12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 2l6 6 6-6' fill='none' stroke='%23143e32' stroke-width='2'/%3E%3C/svg%3E") right 11px center no-repeat}#swap{background:#173e34;color:white} @media(min-width:761px){figure{position:sticky;top:12px}}
+.card-wrap { overflow-x: auto; }
+.shot-card { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.shot-card th, .shot-card td { padding: .6rem .4rem; text-align: left; border-bottom: 1px solid #bacabd; }
+.shot-card caption { text-align: left; margin: .5rem 0; }
+.shot-card tbody tr:nth-child(even) { background: #e9efe2; }
+:focus-visible { outline: 3px solid #ae4a24; outline-offset: 3px; }
+</style>
+<nav><a href="index.html">Harrison Wall</a><b>APPROACH LAB</b></nav>
+<header><h1>Play the Hole</h1><select id="hole" aria-label="Hole"><option>01 · Willow Bend</option><option>02 · Sand Hollow</option><option>03 · Alpine Lake</option></select></header>
+<p>Land all five on the green and average 8 yards or closer for a gold flag. Change your aim and replay the same misses.</p>
+<main><figure><figcaption class="line"><b id="distance"></b><span id="wind"></span></figcaption><canvas id="map" width="960" height="720" aria-label="Green viewed from above. Use sliders below to aim."></canvas><figcaption>＋ Intended target &nbsp; ◌ Typical landing area<br>Blue = water · Cream = sand · Light green = green</figcaption></figure>
+<aside><small id="round"></small><h2>Plan your approach</h2><label>Miss pattern <select id="pattern"><option>Short-right</option><option>Neutral</option></select></label><p>Short-right shifts the average landing 5 yd short and 4 yd right before wind. These are practice estimates. Switch patterns to replay the same swings.</p><label>Club <select id="club"></select></label><button id="swap">Compare 6 &amp; 7 irons</button><p id="hint"></p>
+<label>Aim relative to pin <output id="side"></output><input id="aim" type="range" min="-18" max="18" value="0"></label>
+<label>Carry adjustment <output id="yd"></output><input id="trim" type="range" min="-10" max="5" value="0"></label>
+<p>Tap the map or use the sliders. Carry is limited by your club. Longer clubs and bigger adjustments widen your misses.</p>
+<p id="forecast"></p><div class="line"><button id="hit">Hit 5 shots</button><button id="fresh">New misses</button></div><p id="result" aria-live="polite"></p></aside></main>
+<section id="shot-card" hidden>
+<h2>Your five landings</h2>
+<div class="card-wrap"><table class="shot-card">
+<caption id="card-caption"></caption>
+<thead><tr><th scope="col">Shot</th><th scope="col">Lie</th><th scope="col">Pin line</th><th scope="col">Depth</th><th scope="col">To pin</th></tr></thead>
+<tbody id="landings"></tbody></table></div></section>
+<details><summary>How to practice &amp; score</summary><p>Start at the flag. Shift the landing pattern away from trouble and compare the same five swings. Then try new misses to test whether the plan holds up. Wind is a fixed sideways drift. The dashed ring contains about 68% of modeled shots. The forecast uses 600 simulated shots. This simplified model scores the landing spot only.</p><p>Lower cost wins. Each shot costs its distance in yards plus 30 for water, 12 for sand or 6 for rough. Gold requires five greens and an average distance of at most 8 yards. Silver requires four greens or more. Earn gold on all three holes in this session.</p></details>
+<section><h2>Practice log</h2><div id="medals"></div><ol id="log"></ol></section><footer><a href="scratch.html">Golf strategy</a> · <a href="index.html">Back to portfolio</a></footer>
+<script>
+const $=id=>document.getElementById(id),cv=$('map'),ctx=cv.getContext('2d'),clubs=['PW','9 iron','8 iron','7 iron','6 iron','5 iron'],carry=i=>114+12*i;
+clubs.forEach((c,i)=>$('club').add(new Option(c+' · '+carry(i)+' yd',i)));
+const holes=[[150,10,2,3,1,-10,-10],[154,-9,-5,-4,-1,-3,-15],[171,8,8,5,1,0,16]],scores=[0,0,0],names=['—','Bronze','Silver','Gold'];
+let dx,dy,h,D,X,Y,W,S,B,C,ax,ay,r,shots=[],set=0,miss,previous;
+function sample(n){return Array.from({length:n},()=>{let t=Math.random()*2*Math.PI,v=Math.sqrt(-2*Math.log(1-Math.random()));return [v*Math.cos(t),v*Math.sin(t)]})}
+const cloud=sample(600),shore=y=>17+2*Math.sin(y/6);
+function lie(x,y){return x*S>=shore(y)?'water':((x-B)/8)**2+((y-C)/4)**2<=1?'sand':(x/17)**2+(y/16)**2<=1?'green':'rough'}
+function simulate(arr){return arr.map(([u,v])=>{let x=ax+W+dx+r*u,y=ay+dy+r*.85*v,k=lie(x,y),d=Math.hypot(x-X,y-Y);return {x,y,k,d,cost:d+({green:0,rough:6,sand:12,water:30})[k]}})}
+const avg=(a,k)=>a.reduce((s,p)=>s+p[k],0)/a.length,haz=a=>a.filter(p=>['water','sand'].includes(p.k)).length,fmt=n=>n.toFixed(1);
+function draw(){
+let scale=Math.min(10,315/(Math.abs(ay)+5+r*3),420/(Math.abs(ax+W+dx)+r*3),...shots.map(p=>Math.min(330/(Math.abs(p.y)+2),440/(Math.abs(p.x)+2))));
+cv.dataset.scale=scale;ctx.setTransform(scale,0,0,-scale,480,360);
+function oval(x,y,a,b,f,stroke){ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,7);if(f){ctx.fillStyle=f;ctx.fill()}if(stroke){ctx.lineWidth=3/scale;ctx.strokeStyle=stroke;ctx.stroke()}}
+ctx.fillStyle='#497e53';ctx.fillRect(-150,-150,300,300);for(let i=-150;i<150;i+=10){ctx.fillStyle='#518758';ctx.fillRect(i,-150,5,300)}
+oval(0,0,19,18,'#84ae66');oval(0,0,17,16,'#b7d98b');oval(B,C,8,4,'#ffe3ac');
+ctx.beginPath();ctx.moveTo(150*S,-150);for(let y=-150;y<=150;y+=.25)ctx.lineTo(S*shore(y),y);ctx.lineTo(150*S,150);ctx.fillStyle='#448dab';ctx.fill();
+// Bunker contours and ripples
+ctx.lineWidth=.16;ctx.strokeStyle='#ffffff55';for(let j=-70;j<70;j+=4){let x=S*(24+Math.cos(j)*3);ctx.beginPath();ctx.moveTo(x,j);ctx.quadraticCurveTo(x+2*S,j+.55,x+5*S,j);ctx.stroke()}
+ctx.setLineDash([.9,.65]);oval(ax+W+dx,ay+dy,r*1.51,r*1.28,'#ffffff44','#173e34');ctx.setLineDash([]);
+ctx.fillStyle='#102e29';ctx.fillRect(ax-1.6,ay-.2,3.2,.4);ctx.fillRect(ax-.2,ay-1.6,.4,3.2);
+oval(X,Y,.8,.6,'#102e29');ctx.fillRect(X-.15,Y,.3,6);ctx.beginPath();ctx.moveTo(X,Y+6);ctx.lineTo(X+4,Y+4.8);ctx.lineTo(X,Y+3.6);ctx.fillStyle='#dc4526';ctx.fill();
+shots.forEach(p=>oval(p.x,p.y,9/scale,9/scale,'white','#173e34'));
+ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='white';ctx.font='bold 24px Arial';ctx.fillText('↑ LONG',32,46);ctx.fillRect(32,675,10*scale,4);ctx.fillText('10 yd',32,662)}
+$('swap').onclick=()=>{$('club').selectedIndex=$('club').selectedIndex===4?3:4;update();$('hit').click()};
+function update(){ $('swap').textContent='Hit same set with '+($('club').selectedIndex===4?'7':'6')+' iron';$('hint').textContent=h===0?'Water right. Hit five with your usual 6, then try the 7 at the same aim and adjustment. Club carries are estimates.':'Club carries are estimates.';dx=$('pattern').selectedIndex?0:4;dy=dx?-5:0;let i=+$('club').value,t=+$('trim').value,x=+$('aim').value;ax=X+x;ay=Y+carry(i)+t-D;r=3.4+i*.42+Math.abs(t)*.12;
+$('side').value=x?Math.abs(x)+' yd '+(x<0?'left':'right'):'At pin';$('yd').value=(t>0?'+':'')+t+' yd → '+(carry(i)+t)+' yd';
+let a=simulate(cloud);$('forecast').textContent='Forecast · '+Math.round(100*haz(a)/a.length)+'% sand or water · '+fmt(avg(a,'d'))+' yd average · '+fmt(avg(a,'cost'))+' cost';
+shots=[];$('shot-card').hidden=true;$('result').textContent='';draw()}
+function offsetLabel(yards, negative, positive) {
+  if (Math.abs(yards) < 0.05) return 'Level';
+  return Math.abs(yards).toFixed(1) + ' yd ' + (yards < 0 ? negative : positive);
+}
+function showLandings() {
+  const rows = shots.map((shot, index) => {
+    const row = document.createElement('tr');
+    const values = [index + 1, shot.k, offsetLabel(shot.x - X, 'left', 'right'),
+      offsetLabel(shot.y - Y, 'short', 'long'), fmt(shot.d) + ' yd'];
+    for (const value of values) row.insertCell().textContent = value;
+    return row;
+  });
+  $('landings').replaceChildren(...rows);
+  $('card-caption').textContent = $('hole').selectedOptions[0].text + ' · Set ' + set + ' · ' +
+    clubs[+$('club').value] + '. Compare the same shot number after changing your plan.';
+  $('shot-card').hidden = false;
+}
+function reset(){set++;miss=sample(5);previous=null;$('round').textContent='HOLE '+(h+1)+'  /  SWING SET '+set;update()}
+function start(){h=$('hole').selectedIndex;[D,X,Y,W,S,B,C]=holes[h];$('distance').textContent=D+' yd to pin';$('wind').textContent='Wind drift '+Math.abs(W)+' yd '+(W>0?'right →':'left ←');$('club').selectedIndex=h===0?4:Math.round((D-114)/12);$('aim').value=$('trim').value=0;reset()}
+$('hit').onclick=()=>{shots=simulate(miss);draw();showLandings();let g=shots.filter(p=>p.k==='green').length,d=avg(shots,'d'),cost=avg(shots,'cost'),rank=g===5&&d<=8?3:g>=4?2:1;
+scores[h]=Math.max(rank,scores[h]);$('medals').textContent=scores.every(v=>v===3)?'Three gold flags! Course mastered.':scores.map((v,i)=>'Hole '+(i+1)+' · '+names[v]).join('   /   ');
+let line=names[rank]+' · '+g+'/5 greens · '+haz(shots)+'/5 hazards · '+fmt(d)+' yd average · '+fmt(cost)+' cost';
+$('result').textContent=line+(previous===null?'': ' · Cost change '+(cost>previous?'+':'')+fmt(cost-previous)+' (lower wins)');previous=cost;
+let li=document.createElement('li');li.textContent=$('pattern').value+' · H'+(h+1)+' / Set '+set+' · '+clubs[+$('club').value]+' · '+$('side').value+' · '+$('yd').value+' | '+line;$('log').prepend(li)};
+cv.onclick=e=>{let rect=cv.getBoundingClientRect(),s=+cv.dataset.scale;$('aim').value=Math.round(((e.clientX-rect.left)*960/rect.width-480)/s-X);$('trim').value=Math.round((360-(e.clientY-rect.top)*720/rect.height)/s-Y+D-carry(+$('club').value));update()};
+['pattern','club','aim','trim'].forEach(id=>$(id).oninput=update);$('hole').onchange=start;$('fresh').onclick=reset;start();
+</script></html>
+
