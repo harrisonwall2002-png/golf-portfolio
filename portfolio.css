@@ -17,3 +17,20 @@ nav { flex-wrap: wrap; gap: .8rem 1.5rem; }
 
 .social-links {display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; list-style:none; padding:0;}
 .social-links a {display:inline-block; padding:.4rem 0;}
+
+/* Adapt Start Bootstrap Resume's sections and navbar to the portfolio layout. */
+section.resume-section { min-height: 0; max-width: none; padding: 0; border: 0; }
+body { padding-top: 0; }
+h1, h2, h3 { text-transform: none; color: inherit; line-height: 1.1; }
+header h1 { line-height: .95; }
+.navbar { padding: 1.15rem 0; }
+.navbar-brand { color: #153e34; font: italic bold 29px Georgia, serif; }
+.navbar .nav-link { color: #153e34; padding: .5rem .75rem; }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: #153e34; text-decoration: underline; }
+.navbar-toggler { border-color: #819481; }
+.entry-date { color: #405e48; margin: .35rem 0 .65rem; }
+.resume li { overflow-wrap: break-word; }
+@media (max-width: 991px) { .navbar-collapse { flex-basis: 100%; } }
+@media (max-width: 390px) {
+  header h1 { font-size: clamp(3.5rem, 18vw, 4.5rem); }
+}
